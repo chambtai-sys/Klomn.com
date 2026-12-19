@@ -1,152 +1,122 @@
-# Klomn.com
+# Klomn.com 🐍
 
-```
-██╗  ██╗██╗      ██████╗ ███╗   ███╗███╗   ██╗
-██║ ██╔╝██║     ██╔═══██╗████╗ ████║████╗  ██║
-█████╔╝ ██║     ██║   ██║██╔████╔██║██╔██╗ ██║
-██╔═██╗ ██║     ██║   ██║██║╚██╔╝██║██║╚██╗██║
-██║  ██╗███████╗╚██████╔╝██║ ╚═╝ ██║██║ ╚████║ [Beta]
-╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═══╝
-```
+**The Klomn playground** — write Python-flavoured code and run it directly
+in your browser. No server executes your code, there is no build step and
+there are zero dependencies: the [Klomn 2.0 engine](https://github.com/chambtai-sys/Klomn)
+is vendored into this repo and runs entirely client-side.
 
-**Klomn.com** is the repository for the **Klomn Playground on the web browser**, powered by Klomn: an elegant, modern, lightweight, and zero-dependency **Skulpt alternative** written in ES-next JavaScript.
+> ⚠️ The live **klomn.com** domain was down (connection refused) when 2.0 was
+> built. This repo deploys to **GitHub Pages** instead — see
+> [Deploy](#deploy-github-pages). Pointing the custom domain at Pages is a
+> DNS step for the domain owner.
 
-Unlike Skulpt which compiles Python into complex, heavy JavaScript generator code, **Klomn** parses Python into an Abstract Syntax Tree (AST) and interprets it using a direct, high-performance tree-walking interpreter. This makes it extremely fast to load, modular, and easy to run anywhere—from browser environments to command-line terminals.
+![Klomn.com playground running the Fibonacci example](docs/screenshots/playground-fibonacci.png)
 
-👉 **Live Web Playground**: [https://klomn.com](https://klomn.com)
+*Real headless-Chrome capture of the playground running Fibonacci.*
 
----
+![Variables inspector after running the Dicts example](docs/screenshots/playground-inspector.png)
 
-## Web Playground (`klomn.com`)
+*The variables inspector: globals with Python reprs and types.*
 
-The `klomn.com` repository provides a full-featured, zero-setup browser playground for writing, executing, inspecting, and experimenting with Python code directly in the web browser:
+## What's new in 2.0
 
-- 🎛️ **Interactive Code Playground**: Write and run Python code in real time with syntax presets (Basics, Fibonacci, Lexical Closures, List Operations, Prime Numbers, and Conditionals).
-- 💬 **Live In-Browser REPL**: Interactive prompt (`>>>`) with persistent execution state, keyboard history navigation, and automatic multiline block handling.
-- 🔍 **Real-Time Runtime Inspector**:
-  - **Console Output**: Tabbed output for standard out (`print`), return values, runtime execution duration, and errors.
-  - **Variables State**: Live table showing declared global variables, runtime values, and Python types (`int`, `float`, `str`, `bool`, `list`, `function`, `NoneType`).
-  - **AST Viewer**: Interactive, formatted Abstract Syntax Tree representation generated directly from your code.
-  - **Token Stream Inspector**: Detailed token table showcasing types, values, line numbers, and column offsets from the lexer.
-- 🧪 **Browser Test Suite**: Run the comprehensive automated verification suite right from the browser interface.
-- 📖 **Language Specs & Quick Reference**: On-page guide for supported data types, built-in functions, operators, and scoping rules.
+Klomn.com started as a Vite + TypeScript playground for the Klomn beta.
+**2.0 is a from-scratch, zero-dependency static site** (`index.html` +
+`style.css` + `app.js`) on top of the Klomn 2.0 engine, so it deploys to
+GitHub Pages with no build at all:
 
-### Running the Web Playground Locally
+- **Editor** — line numbers, Tab / Shift+Tab indent, `Ctrl+Enter` to run
+- **9 presets** — Basics, Fibonacci, Closures, Lists & comprehensions,
+  Primes (sieve), Dicts & data, Classes, f-strings, try/except.
+  Every preset is executed by the test suite, so examples can't rot.
+- **Output console** — printed output, Python-style errors with line
+  numbers, run duration
+- **Inspector tabs** — Variables (globals table: name / value / type),
+  AST (pretty JSON), Tokens (type / value / line / col)
+- **REPL** — persistent state between lines, history (↑/↓), multiline
+  blocks (`def …:` … empty line to execute), expression results echoed
+- **Share links** — your code travels inside the URL hash (`#code=…`),
+  copy button included; deep links like `?preset=classes&run=1&tab=vars`
+- **Download `.py` / load a file**, dark/light theme (persisted,
+  respects `prefers-color-scheme`), responsive layout
+- **Language quick reference** on the page, with honest subset limits
+- **Tests + CI** — `node:test` suite on Node 20 and 22, Pages deploy
+  workflow, release zip workflow, MIT license, wiki
 
-You can run the web playground locally with Vite:
+## Run locally
 
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build production bundle
-npm run build
-
-# Preview production build locally
-npm run preview
-```
-
----
-
-## Features
-
-- 🌐 **Browser Playground ([Klomn.com](https://klomn.com))**: Rich web UI featuring an editor, interactive REPL, AST viewer, and variable inspector.
-- 🐍 **Python Subset Interpretation**: Direct execution of Python statements, loops, variables, list subscripts, and functions.
-- ⚙️ **Modern Design**: Core interpreter completely written in modern ES modules with zero third-party dependencies.
-- 💻 **Interactive REPL & CLI**: Includes both a web REPL and a native terminal CLI with auto-indents and full multi-line block execution.
-- 📊 **Rich Built-in Suite**: Standard functions such as `print`, `len`, `range`, `str`, `int`, `float`, `type`, `abs`, `sum`, and native list support with `.append` and `.pop`.
-- 📁 **Lightweight & Portable**: Fully embeddable directly into web applications or Node.js backends.
-
----
-
-## Installation
-
-### Globally via npm (Command Line)
-```bash
-npm install -g .
-```
-
----
-
-## CLI Usage
-
-Start the interactive Python REPL with the beautiful beta ASCII header:
-```bash
-klomn
-```
-
-Execute a local Python script:
-```bash
-klomn script.py
-```
-
-Evaluate a string statement on the spot:
-```bash
-klomn -c "print(sum([x * 2 for x in range(5)]))"
-```
-
----
-
-## Programmatic API Usage
-
-Klomn can easily be imported into any JavaScript or Node.js environment:
-
-```javascript
-import { tokenize } from './lib/lexer.js';
-import { Parser } from './lib/parser.js';
-import { Interpreter } from './lib/interpreter.js';
-
-const code = `
-def greet(name):
-    print("Hello, " + name + "!")
-    return len(name)
-
-x = greet("Klomn")
-`;
-
-// 1. Tokenize
-const tokens = tokenize(code);
-
-// 2. Parse to AST
-const parser = new Parser(tokens);
-const ast = parser.parse();
-
-// 3. Interpret (with custom stdout piping option)
-const interpreter = new Interpreter({
-  stdout: (message) => console.log("[KLOMN-OUT]:", message)
-});
-
-interpreter.interpret(ast);
-```
-
----
-
-## Supported Python Syntax Subset
-
-- **Data Types**: Integers, Floats, Strings, Booleans (`True`/`False`), Lists, and `None`.
-- **Operators**: Math (`+`, `-`, `*`, `/`, `%`, `**`, `//`), Comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`), Logical (`and`, `or`, `not`).
-- **Assignment**: Plain (`=`) and Compound/Augmented (`+=`, `-=`, `*=`, `/=`).
-- **Control Flow**: `if`, `elif`, `else` structures.
-- **Loops**: `while` and `for` loops, fully supporting loop controls `break` and `continue`.
-- **Functions**: Lexical function scoping, nested closures, parameters, recursion, and `return` statements.
-- **Data Structures**: Lists support negative index lookups (e.g., `arr[-1]`), value assignments, and dynamic methods (`append`, `pop`).
-- **Builtins**: `print`, `len`, `range`, `str`, `int`, `float`, `type`, `abs`, `sum`.
-
----
-
-## Testing
-
-Run the automated test suite to ensure syntax robustness and environment sanity:
+Nothing to install:
 
 ```bash
-npm test
+git clone https://github.com/chambtai-sys/Klomn.com.git
+cd Klomn.com
+npm run serve        # http://localhost:8000/
+# or: python3 -m http.server 8000
+npm test             # run the test suite
 ```
 
----
+> Opening `index.html` as a `file://` URL won't work — browsers block ES
+> module imports from disk. Use any static server (above).
+
+## Deploy (GitHub Pages)
+
+1. Push to `main` — `.github/workflows/pages.yml` assembles the static
+   site (`index.html`, `style.css`, `app.js`, `presets.js`, `share.js`,
+   `vendor/`) and deploys it with the official
+   `actions/upload-pages-artifact` + `actions/deploy-pages`.
+2. **One-time setup:** repo **Settings → Pages → Build and deployment →
+   Source: GitHub Actions**. Without this, the deploy workflow cannot
+   publish.
+3. Optional custom domain: Settings → Pages → Custom domain
+   (`klomn.com`), plus the DNS records GitHub shows you. The domain was
+   unreachable at 2.0 build time; until DNS points at Pages, use the
+   `*.github.io` URL.
+
+## Project layout
+
+```text
+index.html  style.css  app.js     the playground (no build step)
+presets.js                        the 9 examples (tested)
+share.js                          share-link encode/decode (pure, tested)
+vendor/klomn/                     vendored Klomn 2.0 engine (index.js + lib/)
+serve.js                          zero-dep static server for local dev
+scripts/sync-engine.mjs           re-vendor the engine from ../Klomn
+test/playground.test.js           node:test suite
+docs/wiki/                        wiki drafts (Home, Getting Started, …)
+docs/screenshots/                 real captures
+```
+
+### Updating the vendored engine
+
+The engine is copied, not a submodule, so the site stays self-contained:
+
+```bash
+npm run sync-engine              # copies ../Klomn/index.js + lib/*.js
+# or: node scripts/sync-engine.mjs /path/to/Klomn
+npm test                         # verify presets + playground still pass
+```
+
+## Honest limits
+
+- Klomn is a **Python subset**, not CPython: functions/closures, classes
+  with inheritance, dicts/tuples/sets, slicing, f-strings,
+  comprehensions, try/except, `import math`, seedable `import random` —
+  but no file/network I/O, no third-party packages, no `yield`
+  generators or metaclasses. Infinite loops hit a step limit
+  (`RuntimeError`) instead of freezing the tab.
+- `input()` uses the browser's `prompt()` dialog.
+- The editor is a styled `<textarea>`, not Monaco/CodeMirror — deliberate,
+  to keep zero dependencies. No syntax highlighting (yet).
+- Share links encode the whole program in the URL; very large programs
+  make very long links.
+
+## 🙏 Credits
+
+Klomn and Klomn.com were originally built with **Jules**, Google's coding
+agent, from Perseu's direction. **Klomn.com 2.0** is part of
+**Project P.J — Peace, Jules 🖐😌**, the PawOps 🐾 rescue of Jules-era
+projects before Jules shuts down. Peace, Jules — we'll take it from here.
 
 ## License
 
-This project is open-source and licensed under the [MIT License](LICENSE).
+MIT © Perseu — see [LICENSE](LICENSE).
