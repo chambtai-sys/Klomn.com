@@ -18,6 +18,12 @@ is vendored into this repo and runs entirely client-side.
 
 *The variables inspector: globals with Python reprs and types.*
 
+## Trailer
+
+[![Watch the trailer](docs/trailer-poster.jpg)](docs/trailer.mp4)
+
+*Click the poster to watch — 29 seconds — rescue #5, Python in your browser. Peace, Jules.*
+
 ## What's new in 2.0
 
 Klomn.com started as a Vite + TypeScript playground for the Klomn beta.
